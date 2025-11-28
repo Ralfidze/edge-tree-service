@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "Edge Tree Service API",
+    "description": "API collection for Edge Tree Service - manages tree data structure using edges",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Edge",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromId\": 1,\n  \"toId\": 2\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/edges",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "edges"]
+        },
+        "description": "Creates a new edge between two nodes. Returns 201 on success, 409 if edge already exists."
+      }
+    },
+    {
+      "name": "Create Edge (1 -> 3)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromId\": 1,\n  \"toId\": 3\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/edges",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "edges"]
+        }
+      }
+    },
+    {
+      "name": "Create Edge (2 -> 4)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromId\": 2,\n  \"toId\": 4\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/edges",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "edges"]
+        }
+      }
+    },
+    {
+      "name": "Create Edge (2 -> 5)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromId\": 2,\n  \"toId\": 5\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/edges",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "edges"]
+        }
+      }
+    },
+    {
+      "name": "Create Edge (3 -> 6)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromId\": 3,\n  \"toId\": 6\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/edges",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "edges"]
+        }
+      }
+    },
+    {
+      "name": "Delete Edge",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/edges/1/2",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "edges", "1", "2"]
+        },
+        "description": "Deletes an existing edge. Returns 204 on success, 404 if edge not found."
+      }
+    },
+    {
+      "name": "Get Tree from Node 1 (Root)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/tree/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "tree", "1"]
+        },
+        "description": "Gets the entire tree structure starting from node 1 as root."
+      }
+    },
+    {
+      "name": "Get Tree from Node 2 (Subtree)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/tree/2",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "tree", "2"]
+        },
+        "description": "Gets the subtree starting from node 2 as root."
+      }
+    },
+    {
+      "name": "Get Tree - Node Not Found",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/tree/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "tree", "999"]
+        },
+        "description": "Attempts to get tree from non-existent node. Should return 404."
+      }
+    },
+    {
+      "name": "Create Edge - Duplicate (Error)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromId\": 1,\n  \"toId\": 2\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/edges",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "edges"]
+        },
+        "description": "Attempts to create a duplicate edge. Should return 409 Conflict."
+      }
+    },
+    {
+      "name": "Create Edge - Same Node (Error)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromId\": 1,\n  \"toId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/edges",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "edges"]
+        },
+        "description": "Attempts to create an edge where from_id equals to_id. Should return 400."
+      }
+    },
+    {
+      "name": "Delete Edge - Not Found (Error)",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/edges/999/888",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "edges", "999", "888"]
+        },
+        "description": "Attempts to delete a non-existent edge. Should return 404."
+      }
+    }
+  ]
+}
